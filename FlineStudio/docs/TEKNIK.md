@@ -1,0 +1,27 @@
+# Fline MEB • model ve kaynak defteri
+
+İnceleme tarihi 28 Aralık 2026. Hedef Robotus 20908, barkod 9099020001143. Her sayının hangi parçaya ait olduğuna dikkat edin. Aşağıdaki numaralar Ayarlar'da da kullanılır.
+
+1. Üretici tarafından doğrulanmış, belirtilen bileşene ait katalog verisi.
+2. Güvenilir teknik kaynaktan alınmış. Satıcı, benzer model veya uygulama notu olabilir.
+3. Mühendislik hesabıyla tahmin edilmiş.
+4. Kullanıcının kalibre etmesi gereken başlangıç değeri. Ölçülen değeri ve birimi proje notlarına kaydedin.
+
+|Parça|Dayanak ve sınır|Sınıf|
+|---|---|---|
+|MEB|[Robotus 20908](https://www.robotus.net/fline-meb-ileri-seviye-cizgi-izleyen-robot-kiti-demonte-montajsiz) komple 220 × 175 × 50 mm, şasi 215 × 120 mm. Profast 16 mm gövde, metal dişli, 12 V DC, Shore 20 silikon. 250 × 250 × 60 mm kontrol kutusu robotun ölçüsü değildir. Ürün özel yazılımı e-posta ile sağlanıyor. Burada yer alan örnek özgün bir kontrolcüdür.|2|
+|Mekanik referans|[FLINE gövde](https://www.robotus.net/fline-cizgi-izleyen-robot-govdesi-sari) 3 mm pleksi. [JSumo eski montaj kılavuzu](https://blog.jsumo.com/arduino-line-follower-robot-assembly-guide/) Profast 1500 ve SLT20 kullanıyor. [Diğer Fline kiti](https://www.robotus.net/fline-arduino-cizgi-izleyen-robot-gelistirme-kiti-montaji-yapilmis) 2200 mAh, iki mini serbest tekerlek. MEB revizyonu ile bire bir eşleşme doğrulanmadı.|2|
+|Tahrik örneği|[JSumo JS15296](https://www.jsumo.com/profast-12v-1500rpm-fast-dc-gearmotor) 1500 rpm, 16:1, 12 V, boşta 0,15 A, kilitli 1,20 A, 28 g. Katalogda çap 15 mm ve HP20 adı geçer. Bunlar seçilen referans parçanın özellikleri. Robotunuzun motor etiketi doğrulanmalı.|1 parça, 4 eşleşme|
+|Çelişen veri|[Robotus 1500](https://www.robotus.net/profast-12v-1500rpm-dc-motor) 10:1, 30 mA, çalışma 510 mA, çalışma ve durma torkunu “kg/cm” ile 0,35 ve 1,3 olarak listeliyor. kgf·cm kastedildiyse ~34 ve 127 mN·m. Bunlar JS15296 akımıyla birleştirilmedi.|2, doğrulanmalı|
+|Tork hesabı|JS15296 hızını yüksüz varsayarak R = 12 / 1,2 = 10 Ω, k = (12 − 0,15 R) / (1500 × 2π / 60) = 0,06685 V·s/rad. SI eşdeğer tork katsayısı, boşta kayıplar ve varsayılan %70 aktarma ile k × (1,2 − 0,15) × 0,70 ≈ 49 mN·m. Bu bir yaklaşık etkin çıkış torku. Verim ölçülmemiştir. Oranı değiştirirken 16:1 tabanında çıkış hızı ters, tork doğru orantılı ölçeklenir. Bağımsız çıkış ölçümü giriyorsanız referans oranını da düzeltin.|3, verim 4|
+|Teker|[SLT20 alüminyum](https://www.robotus.net/slt20-silikon-tekerlek-2-adet) 33 × 22 mm, silikon izi 20 mm, 20 g/adet. İz açıklığı tahmini 175 − 22 = 153 mm. 1500 rpm ideal çevresel hız π × 0,033 × 1500 / 60 = 2,59 m/s. Motor düşümü, yük ve kayma gerçek hızı değiştirir. Shore sertliğinden sürtünme çıkarılamaz.|2, açıklık ve hız 3, tutuş 4|
+|Kütle|56 g motor, 40 g teker, 3 g QTR, tam levha üst sınırı 215 × 120 × 3 mm³ × yaklaşık 1,18 g/cm³ ≈ 91 g, boşaltmalı levha varsayımı ~60 g. Hücre ~45, kartlar ve modül ~70, kablo ve montaj ~26 g bütçesiyle toplam ~300 g. Aks çevresi 96 g, kalan 204 g için ortalama 66 mm önde varsayımıyla boyuna merkez ~45 mm. Gerçek yerleşim, levha ve kütle tartılmalı.|3, alt bütçe ve dikey merkez 4|
+|QTR-8RC|[Pololu 961](https://www.pololu.com/product/961) 8 dijital RC hattı, 9,525 mm adım, 3 mm optimum, 9,5 mm önerilen üst mesafe, başlıksız 3,09 g. Yaklaşık 100 mA. LEDON boşta açık. [Uygulama notu](https://www.pololu.com/docs/0J13/all) en az 10 µs şarj, yüksek empedans ve düşen kenara dek süre. 120 ve 2600 µs, 1/8 inçte QTR-1RC ile beyaz levha ve siyah bant örneği. 3/8 inçte 780 ve 10000 µs. Bunlar yüzey ve eşik bağımlı referanslar.|1 geometri, 2 deney, 4 pist|
+|Kontrol|[JSumo montajı](https://blog.jsumo.com/arduino-line-follower-robot-assembly-guide/) D2, D4…D10 ve QTR 3.0. [Eski API](https://www.pololu.com/docs/0J19/all), [4.0.0 API ve kaynak](https://github.com/pololu/qtr-sensors-arduino). Kitinizin sürümü ve soldan sağa sırası belirsiz.|2, eşleşme 4|
+|Sürücü|[JSumo ArduMoto](https://www.jsumo.com/ardumoto-arduino-motor-surucu-shield) L298P, iki kanal. Robotus kit sınırı 15 V, sürekli kanal başına 2 A. [SparkFun pin tablosu](https://learn.sparkfun.com/tutorials/ardumoto-shield-kit-hookup-guide/ardumoto-overview) PWM A/B D3/D11, yön D12/D13. Fiziksel A/B tarafını ve yönü kontrol edin. [ST L298 veri sayfası Tablo 4, VCEsat Total drop](https://www.st.com/resource/en/datasheet/l298.pdf) 1 A için tipik 1,8 V toplam düşüm. Bu bir regüle akım kesici değildir.|1 entegre ve kart, 2 bağlantı, 4 yön|
+|Besleme|[Robovolt 1S](https://www.robotus.net/robovolt-18650-1s-voltaj-yukseltici-ve-sarj-modulu-12v-1) tek 18650, 4,2 V girişte 12 V yükseltme, USB-C şarj, 1,5 A sürekli ve 2 A tepe **toplam çıkış**. Kart sürümü ve gerçek hücre bilinmiyor. Şarj eğrisi modellenmez.|2|
+|Kapı|Ürün sayfası yalnızca ön kapı algılama görevini doğruluyor. Parça kodu, menzil, optik yöntem ve polarite yok. Yakınlık anahtarı varsayımıyla bakış doğrultusunda nesne sorgusu ve dijital giriş kullanılır. A0, aktif düşük ve menzil değiştirilebilir.|2 görev, 4 devre|
+
+### Yazılım seçimi
+
+[Arduino derleme süreci](https://docs.arduino.cc/arduino-cli/sketch-build-process) ve [AVR8js](https://github.com/wokwi/avr8js) incelendi. AVR8js için ayrıca AVR araç zinciri, HEX üretimi, zamanlayıcılar ve dış devre modelleri gerekir. Bu sürümde yerel GNU C++17 derlemesi ve sanal Arduino başlıkları seçildi. C++ ile mekanik model aynı işlem içinde simülasyon saatini paylaşır. İşlemci komut süreleri, AVR kayıtçıları, bellek sınırları ve gerçek zamanlı kesmeler modellenmez. Donanıma yükleme için Arduino IDE ile ayrıca doğrulayın.

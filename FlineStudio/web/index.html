@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fline Studio • Robot simülasyonu</title>
+<link rel="stylesheet" href="theme.css"><link rel="icon" href="mark.svg">
+</head>
+<body>
+<header>
+ <div class="brand"><img src="mark.svg" alt="">Fline<span>Studio</span></div>
+ <button id="project" class="plain" title="Proje yönetimi"></button>
+ <div class="space"></div>
+ <button id="compile" title="C++ derle • Ctrl+Enter"></button>
+ <button id="run" class="primary"></button>
+ <button id="stop" title="Durdur"></button>
+ <button id="reset" title="Başlangıç konumuna sıfırla"></button>
+ <button id="restart" title="Yeniden başlat"></button>
+ <select id="rate" title="Simülasyon hızı"><option>0.1×</option><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option><option>10×</option><option>25×</option><option>Maks.</option></select>
+ <div class="space"></div>
+ <button id="save" title="Çalışma alanını kaydet"></button><button id="layout" title="Panel düzeni"></button>
+</header>
+<main>
+ <aside id="nav"><section id="menu"></section><div class="space"></div><section id="profile"></section></aside>
+ <div class="grip" id="leftGrip"></div>
+ <section id="center">
+  <div id="topline"><div id="crumb"></div><div class="space"></div><span id="clock">00:00.00</span><span id="status"></span></div>
+  <section id="work">
+   <section id="panel" hidden></section>
+   <div id="scene">
+    <canvas id="world"></canvas>
+    <div id="sceneTools" class="floating"></div>
+    <div id="trackLabel"></div>
+    <div id="zoom" class="floating"></div>
+    <div id="scale"></div><div id="coord"></div>
+    <div id="alert" hidden></div>
+   </div>
+  </section>
+  <div class="grip" id="bottomGrip"></div>
+  <footer>
+    <div id="tabs"></div>
+    <div id="logs"></div>
+    <div id="plots" hidden><div id="legend"></div><canvas id="chart"></canvas></div>
+  </footer>
+ </section>
+ <div class="grip" id="rightGrip"></div>
+ <aside id="right"></aside>
+</main>
+<div id="bar"></div>
+<dialog id="dialog"></dialog>
+<div id="toast" hidden></div>
+<input type="file" id="file" hidden multiple><input type="file" id="folder" webkitdirectory multiple hidden>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+{
+  "name": "Düz Test",
+  "w": 4200,
+  "h": 1350,
+  "start": [
+    380,
+    675,
+    0
+  ],
+  "finish": [
+    380,
+    675,
+    0,
+    210
+  ],
+  "surface": 1,
+  "contrast": 1,
+  "bg": "#11171e",
+  "ink": "#f0f4f7",
+  "inverse": true,
+  "line": 24,
+  "lane": 300,
+  "parts": [
+    {
+      "kind": "line",
+      "p": [
+        150,
+        675,
+        4050,
+        675
+      ],
+      "width": 24
+    }
+  ]
+}
