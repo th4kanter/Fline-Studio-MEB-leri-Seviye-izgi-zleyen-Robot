@@ -1,0 +1,16 @@
+# Yerel Python, derleme ve editor dosyalari
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.o
+*.obj
+*.exe
+*.dll
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
